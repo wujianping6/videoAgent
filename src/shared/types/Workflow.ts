@@ -95,6 +95,7 @@ export interface WorkflowExecutionContext {
   variables: Record<string, unknown>;
   executionHistory: WorkflowExecutionStep[];
   startedAt: number;
+  completedAt?: number;
   status: 'running' | 'paused' | 'completed' | 'failed';
 }
 
@@ -138,6 +139,8 @@ export interface UserConfirmationResponse {
  * 工作流事件
  */
 export enum WorkflowEventType {
+  WORKFLOW_STARTED = 'workflow_started',
+  WORKFLOW_COMPLETED = 'workflow_completed',
   NODE_STARTED = 'node_started',
   NODE_COMPLETED = 'node_completed',
   NODE_FAILED = 'node_failed',
