@@ -4,16 +4,61 @@
  */
 
 import { contextBridge, ipcRenderer } from 'electron';
-import type { IPC_CHANNELS } from '../shared/types/IPC';
+import type {
+  CreateProjectRequest,
+  CreateProjectResponse,
+  GetProjectRequest,
+  GetProjectResponse,
+  UpdateProjectRequest,
+  UpdateProjectResponse,
+  DeleteProjectRequest,
+  DeleteProjectResponse,
+  ListProjectsRequest,
+  ListProjectsResponse,
+} from '../shared/types';
 
 // 暴露给渲染进程的 API
 const electronAPI = {
-  // 通用 IPC 调用
-  invoke: <K extends keyof typeof IPC_CHANNELS>(
-    channel: (typeof IPC_CHANNELS)[K],
-    data?: unknown
-  ): Promise<unknown> => {
-    return ipcRenderer.invoke(channel, data);
+  // 项目相关 API
+  createProject: (request: CreateProjectRequest): Promise<CreateProjectResponse> => {
+    return ipcRenderer.invoke('project:create', request);
+  },
+
+  getProject: (request: GetProjectRequest): Promise<GetProjectResponse> => {
+    return ipcRenderer.invoke('project:get', request);
+  },
+
+  updateProject: (request: UpdateProjectRequest): Promise<UpdateProjectResponse> => {
+    return ipcRenderer.invoke('project:update', request);
+  },
+
+  deleteProject: (request: DeleteProjectRequest): Promise<DeleteProjectResponse> => {
+    return ipcRenderer.invoke('project:delete', request);
+  },
+
+  listProjects: (request: ListProjectsRequest): Promise<ListProjectsResponse> => {
+    return ipcRenderer.invoke('project:list', request);
+  },
+
+  // 工作流相关 API
+  startWorkflow: (request: { projectId: string }): Promise<{ success: boolean; executionId: string }> => {
+    return ipcRenderer.invoke('workflow:start', request);
+  },
+
+  stopWorkflow: (request: { projectId: string }): Promise<{ success: boolean }> => {
+    return ipcRenderer.invoke('workflow:stop', request);
+  },
+
+  pauseWorkflow: (request: { projectId: string }): Promise<{ success: boolean }> => {
+    return ipcRenderer.invoke('workflow:pause', request);
+  },
+
+  resumeWorkflow: (request: { projectId: string }): Promise<{ success: boolean }> => {
+    return ipcRenderer.invoke('workflow:resume', request);
+  },
+
+  getWorkflowState: (request: { projectId: string }): Promise<{ state: unknown }> => {
+    return ipcRenderer.invoke('workflow:get-state', request);
   },
 
   // 事件监听
