@@ -2,15 +2,17 @@
  * 项目列表组件
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Card, Button, List, Tag, Space, Empty, Spin, message } from 'antd';
 import { PlusOutlined, FolderOpenOutlined } from '@ant-design/icons';
 import { useProjectStore } from '../../store';
+import CreateProjectModal from './CreateProjectModal';
 import type { Project } from '../../../shared/types';
 
 const ProjectList: React.FC = () => {
   const { projects, loading, error, setProjects, setCurrentProject, setLoading, setError } =
     useProjectStore();
+  const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
     loadProjects();
@@ -36,8 +38,7 @@ const ProjectList: React.FC = () => {
   };
 
   const handleCreateProject = () => {
-    // TODO: 打开创建项目对话框
-    message.info('创建项目功能开发中...');
+    setModalVisible(true);
   };
 
   const handleOpenProject = (project: Project) => {
@@ -146,6 +147,8 @@ const ProjectList: React.FC = () => {
           />
         )}
       </Card>
+
+      <CreateProjectModal visible={modalVisible} onClose={() => setModalVisible(false)} />
     </div>
   );
 };
