@@ -7,6 +7,7 @@ import { ConfigProvider } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import MainLayout from './components/MainLayout';
 import ProjectList from './modules/projects/ProjectList';
+import WorkflowCanvas from './modules/canvas/WorkflowCanvas';
 import { useUIStore } from './store';
 import './App.css';
 
@@ -18,12 +19,7 @@ const App: React.FC = () => {
       case 'projects':
         return <ProjectList />;
       case 'canvas':
-        return (
-          <div style={{ textAlign: 'center', padding: 100 }}>
-            <h2>工作流画布</h2>
-            <p>画布功能开发中...</p>
-          </div>
-        );
+        return <WorkflowCanvas />;
       case 'assets':
         return (
           <div style={{ textAlign: 'center', padding: 100 }}>
