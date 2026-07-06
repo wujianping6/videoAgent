@@ -12,45 +12,48 @@
 预计时间：第 3-5 周  
 目标：实现数据持久化、AI 服务集成和工作流引擎核心逻辑
 
-### 2.1 文件系统服务 (main/services/file-system.ts)
-- [ ] 实现项目文件的 CRUD 操作
-- [ ] 实现资产文件管理（图片、配置等）
-- [ ] 实现项目数据序列化/反序列化
-- [ ] 实现文件监听和自动保存机制
-- [ ] 设计项目存储目录结构
-- [ ] 实现错误处理和恢复机制
+### 2.1 文件系统服务 (main/services/file-system.ts) ✅
+- [x] 实现项目文件的 CRUD 操作
+- [x] 实现资产文件管理（图片、配置等）
+- [x] 实现项目数据序列化/反序列化
+- [x] 实现文件监听和自动保存机制
+- [x] 设计项目存储目录结构
+- [x] 实现错误处理和恢复机制
 
 **优先级**: 🔴 高  
 **依赖**: 无  
-**预计工时**: 2-3 天
+**预计工时**: 2-3 天  
+**状态**: ✅ 已完成
 
-### 2.2 AI 服务抽象层 (main/services/ai/)
-- [ ] 创建 `AIServiceBase.ts` - AI 服务基类
-- [ ] 实现 `OpenAIProvider.ts` - OpenAI 适配器
-- [ ] 实现 `ClaudeProvider.ts` - Claude 适配器
+### 2.2 AI 服务抽象层 (main/services/ai/) ✅
+- [x] 创建 `AIServiceBase.ts` - AI 服务基类
+- [x] 实现 `OpenAIProvider.ts` - OpenAI 适配器
+- [x] 实现 `ClaudeProvider.ts` - Claude 适配器
 - [ ] 实现 `LocalProvider.ts` - 本地模型适配器（可选）
-- [ ] 实现 AI 请求队列和重试机制
-- [ ] 实现 Token 使用统计和成本追踪
-- [ ] 添加请求缓存功能
-- [ ] 实现错误处理和降级策略
+- [x] 实现 AI 请求队列和重试机制
+- [x] 实现 Token 使用统计和成本追踪
+- [x] 添加请求缓存功能
+- [x] 实现错误处理和降级策略
 
 **优先级**: 🔴 高  
 **依赖**: 无  
-**预计工时**: 3-4 天
+**预计工时**: 3-4 天  
+**状态**: ✅ 已完成（本地模型适配器为可选）
 
-### 2.3 工作流引擎 (main/workflow/)
-- [ ] 实现 `WorkflowEngine.ts` - 核心引擎
-- [ ] 实现 `NodeStateManager.ts` - 节点状态管理
-- [ ] 实现 `ProgressEvaluator.ts` - AI 驱动的进度判断
-- [ ] 实现 `UserConfirmation.ts` - 用户确认机制
-- [ ] 实现工作流执行历史记录
-- [ ] 支持流程回退和重做功能
-- [ ] 实现工作流事件系统
-- [ ] 添加工作流执行日志
+### 2.3 工作流引擎 (main/workflow/) ✅
+- [x] 实现 `WorkflowEngine.ts` - 核心引擎
+- [x] 实现 `NodeStateManager.ts` - 节点状态管理
+- [x] 实现 `ProgressEvaluator.ts` - AI 驱动的进度判断
+- [x] 实现 `UserConfirmation.ts` - 用户确认机制
+- [x] 实现工作流执行历史记录
+- [x] 支持流程回退和重做功能
+- [x] 实现工作流事件系统
+- [x] 添加工作流执行日志
 
 **优先级**: 🔴 高  
 **依赖**: 文件系统服务、AI 服务  
-**预计工时**: 4-5 天
+**预计工时**: 4-5 天  
+**状态**: ✅ 已完成
 
 ### 2.4 技能系统基础 (main/services/skill-manager.ts)
 - [ ] 实现技能注册和发现机制
