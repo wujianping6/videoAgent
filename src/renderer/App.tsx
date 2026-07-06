@@ -8,6 +8,7 @@ import zhCN from 'antd/locale/zh_CN';
 import MainLayout from './components/MainLayout';
 import ProjectList from './modules/projects/ProjectList';
 import WorkflowCanvas from './modules/canvas/WorkflowCanvas';
+import AssetList from './modules/assets/AssetList';
 import { useUIStore } from './store';
 import './App.css';
 
@@ -21,12 +22,7 @@ const App: React.FC = () => {
       case 'canvas':
         return <WorkflowCanvas />;
       case 'assets':
-        return (
-          <div style={{ textAlign: 'center', padding: 100 }}>
-            <h2>资产库</h2>
-            <p>资产管理功能开发中...</p>
-          </div>
-        );
+        return <AssetList />;
       default:
         return <ProjectList />;
     }
